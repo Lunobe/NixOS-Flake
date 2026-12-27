@@ -1,0 +1,72 @@
+{pkgs, ...}: {
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot.configurationLimit = 20;
+  boot.loader.efi.canTouchEfiVariables = true;
+
+  nix.settings.experimental-features = ["nix-command" "flakes"];
+  nixpkgs.config.allowUnfree = true;
+
+  networking.hostName = "nixos";
+  networking.networkmanager.enable = true;
+
+  time.timeZone = "Asia/Jerusalem";
+  i18n.defaultLocale = "en_US.UTF-8";
+
+  services.xserver.xkb = {
+    layout = "us,ru";
+    options = "grp:caps_toggle";
+  };
+
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    pulse.enable = true;
+  };
+
+  services.flatpak.enable = true;
+
+  programs.git = {
+    enable = true;
+    config = {
+      user.name = "lunobe";
+      user.email = "257240031+Lunobe@users.noreply.github.com";
+      init.defaultBranch = "main";
+    };
+  };
+
+  services.desktopManager.plasma6.enable = true;
+  services.displayManager.sddm = {
+    enable = true;
+    wayland.enable = true;
+  };
+
+  users.users.lunobe = {
+    isNormalUser = true;
+    extraGroups = ["wheel" "networkmanager"];
+  };
+
+/*
+  make me the owner of /etc/nixos
+
+  Z		recursively change perms for existing path
+  /etc/nixos	the path
+  -		don't change access mode
+  lunobe	user
+  users		group
+  -		age
+  -		argument
+*/
+  systemd.tmpfiles.rules = [
+    "Z /etc/nixos - lunobe users - -"
+  ];
+
+  environment.systemPackages = with pkgs; [
+    firefox
+    vim
+    vesktop
+    prismlauncher
+    claude-code
+  ];
+
+  system.stateVersion = "26.05";
+}
