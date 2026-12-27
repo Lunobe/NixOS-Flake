@@ -83,6 +83,7 @@
     firefox
     vim
     vesktop
+    telegram-desktop
     prismlauncher
     claude-code
   ];
