@@ -86,6 +86,7 @@
     telegram-desktop
     prismlauncher
     claude-code
+    wl-clipboard
   ];
 
   system.stateVersion = "26.05";
