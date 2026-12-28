@@ -97,6 +97,11 @@
     "Z /etc/nixos - lunobe users - -"
   ];
 
+  programs.bash.interactiveShellInit = ''
+    # unlike smartd, autoScrub doesn't output anything itself
+    systemctl --failed --quiet --no-pager
+  '';
+
   environment.systemPackages = with pkgs; [
     firefox
     vim
