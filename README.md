@@ -1,4 +1,4 @@
-# my NixOS personal dotfiles
+# my personal NixOS flake
 > (reference only)
 
 ### about Claude
