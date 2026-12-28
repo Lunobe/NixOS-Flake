@@ -3,8 +3,15 @@
   boot.loader.systemd-boot.configurationLimit = 10;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  nix.settings.experimental-features = ["nix-command" "flakes"];
   nixpkgs.config.allowUnfree = true;
+  nix.settings.experimental-features = ["nix-command" "flakes"];
+  nix.settings.auto-optimise-store = true;
+
+  programs.nh.clean = {
+    enable = true;
+    dates = "daily";
+    extraArgs = "--keep 5";
+  };
 
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
@@ -64,7 +71,7 @@
     extraGroups = ["wheel" "networkmanager"];
   };
 
-/*
+  /*
   make me the owner of /etc/nixos
 
   Z		recursively change perms for existing path
@@ -74,7 +81,7 @@
   users		group
   -		age
   -		argument
-*/
+  */
   systemd.tmpfiles.rules = [
     "Z /etc/nixos - lunobe users - -"
   ];
