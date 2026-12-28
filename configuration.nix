@@ -23,6 +23,17 @@
     layout = "us,ru";
     options = "grp:caps_toggle";
   };
+  # check disk health
+  services.smartd = {
+    enable = true;
+    notifications.systembus-notify.enable = true;
+  };
+  # check files health
+  services.btrfs.autoScrub = {
+    enable = true;
+    interval = "weekly";
+    fileSystems = ["/"];
+  };
 
   services.pipewire = {
     enable = true;
