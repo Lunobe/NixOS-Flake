@@ -154,7 +154,6 @@
     prismlauncher
     eza
     _7zz
-    claude-code
     wl-clipboard
   ];
 
