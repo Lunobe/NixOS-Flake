@@ -111,7 +111,7 @@
       "...." = "cd ../../..";
       c = "clear";
       cl = "clear";
-      tb = "nc termbin.com 9999";
+      tb = "nc paste.lunobe.xyz 9999";
       "7z" = "7zz";
 
       eza = "eza --icons=auto --group-directories-first";
