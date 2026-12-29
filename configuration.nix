@@ -154,6 +154,7 @@
     prismlauncher
     eza
     _7zz
+    opencode
     wl-clipboard
   ];
 
