@@ -97,10 +97,50 @@
     "Z /etc/nixos - lunobe users - -"
   ];
 
-  programs.bash.interactiveShellInit = ''
-    # unlike smartd, autoScrub doesn't output anything itself
-    systemctl --failed --quiet --no-pager
-  '';
+  programs.bash = {
+    blesh.enable = true;
+    interactiveShellInit = ''
+      # unlike smartd, autoScrub doesn't output anything itself
+      systemctl --failed --quiet --no-pager
+    '';
+    shellAliases = {
+      svim = "sudo -E vim";
+      clear = "command clear; printf '\\e[3J'";
+      ".." = "cd ..";
+      "..." = "cd ../..";
+      "...." = "cd ../../..";
+      c = "clear";
+      cl = "clear";
+      tb = "nc termbin.com 9999";
+      "7z" = "7zz";
+
+      eza = "eza --icons=auto --group-directories-first";
+
+      ls = "eza";
+      l = "eza -1";
+      la = "eza -1a";
+      ll = "eza -l";
+      lla = "eza -la";
+
+      ld = "eza -D";
+      lld = "eza -lD";
+      lf = "eza -f";
+      llf = "eza -lf";
+
+      lsz = "eza -l --sort=size";
+      lsx = "eza -l --sort=extension";
+      ltm = "eza -l --sort=modified";
+      lcr = "eza -l --sort=created";
+
+      lgit = "eza -l --git";
+      lx = "eza -lbhHigUmuS --git";
+
+      lt = "eza --tree --level=3";
+      lta = "eza -a --tree --level=3";
+      llt = "eza -l --tree --level=3";
+      llta = "eza -la --tree --level=3";
+    };
+  };
 
   environment.systemPackages = with pkgs; [
     firefox
@@ -108,6 +148,7 @@
     vesktop
     telegram-desktop
     prismlauncher
+    eza
     claude-code
     wl-clipboard
   ];
