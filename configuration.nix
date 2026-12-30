@@ -148,6 +148,7 @@
     enable = true;
     presets = ["nerd-font-symbols"];
     settings = {
+      format = "$all$cmd_duration\n$character";
       sudo.disabled = false;
       git_metrics.disabled = false;
       status.disabled = false;
