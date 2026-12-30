@@ -158,6 +158,7 @@
     _7zz
     opencode
     wl-clipboard
+    antigravity-cli
   ];
 
   system.stateVersion = "26.05";
