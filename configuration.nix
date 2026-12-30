@@ -104,7 +104,7 @@
       systemctl --failed --quiet --no-pager
     '';
     shellAliases = {
-      build = "sudo nixos-rebuild switch";
+      build = ''sudo nixos-rebuild switch && echo -e "\n\n" && echo -e "\nyou just built the whole fucking system to change one single line?\n\n"'';
 
       svim = "sudo -E vim";
       clear = "command clear; printf '\\e[3J'";
