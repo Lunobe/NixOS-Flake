@@ -144,6 +144,29 @@
     };
   };
 
+  programs.starship = {
+    enable = true;
+    presets = ["nerd-font-symbols"];
+    settings = {
+      sudo.disabled = false;
+      git_metrics.disabled = false;
+      status.disabled = false;
+      git_status = {
+        modified = "Mod";
+        untracked = "New";
+        staged = "Stg";
+        deleted = "Del";
+        renamed = "Ren";
+        ahead = "Ahd";
+        behind = "Bhd";
+        diverged = "Div";
+        conflicted = "Cnf";
+        stashed = "Sth";
+        typechanged = "Typ";
+      };
+    };
+  };
+
   fonts.packages = with pkgs; [
     nerd-fonts.symbols-only
   ];
