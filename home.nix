@@ -36,8 +36,7 @@
       ".." = "cd ..";
       "..." = "cd ../..";
       "...." = "cd ../../..";
-      c = "clear";
-      cl = "clear";
+      cd = "z";
       tb = "nc paste.lunobe.xyz 9999";
       "7z" = "7zz";
 
