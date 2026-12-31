@@ -1,60 +1,35 @@
 {pkgs, ...}: {
   imports = [
-    ./modules/system/services.nix
+    ./modules/system/boot.nix
+    ./modules/system/nix.nix
+    ./modules/system/networking.nix
+    ./modules/system/users.nix
+    ./modules/system/desktop.nix
+    ./modules/system/maintenance.nix
   ];
-
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.systemd-boot.configurationLimit = 5;
-  boot.loader.efi.canTouchEfiVariables = true;
-
-  nixpkgs.config.allowUnfree = true;
-  nix.settings.experimental-features = ["nix-command" "flakes"];
-  nix.settings.auto-optimise-store = true;
-  # expose nixpkgs as <nixpkgs> so nixd can validate packages and options
-  nix.nixPath = [ "nixpkgs=${pkgs.path}" ];
-
-  programs.nh.clean = {
-    enable = true;
-    dates = "daily";
-    extraArgs = "--keep 5";
-  };
-
-  networking.hostName = "nixos";
-  networking.networkmanager.enable = true;
 
   time.timeZone = "Asia/Jerusalem";
   i18n.defaultLocale = "en_US.UTF-8";
 
-  programs.ssh.knownHosts = {
-    "github.com".publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl";
-  };
-
-  users.users.lunobe = {
-    isNormalUser = true;
-    extraGroups = ["wheel" "networkmanager"];
-  };
-
-  /*
-  make me the owner of /etc/nixos
-
-  Z		recursively change perms for existing path
-  /etc/nixos	the path
-  -		don't change access mode
-  lunobe	user
-  users		group
-  -		age
-  -		argument
-  */
-  systemd.tmpfiles.rules = [
-    "Z /etc/nixos - lunobe users - -"
-  ];
-
   # home-manager doesn't have this option, so we put it here
   programs.bash.blesh.enable = true;
 
-  fonts.packages = with pkgs; [
-    nerd-fonts.symbols-only
-  ];
+  services.flatpak = {
+    enable = true;
+    update.onActivation = true;
+    remotes = [
+      {
+        name = "flathub";
+        location = "https://dl.flathub.org/repo/flathub.flatpakrepo";
+      }
+    ];
+    packages = [
+      "org.vinegarhq.Sober"
+    ];
+    overrides.settings."org.vinegarhq.Sober".Context.filesystems = [
+      "xdg-run/discord-ipc-0"
+    ];
+  };
 
   environment.systemPackages = with pkgs; [
     vim
