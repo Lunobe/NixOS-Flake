@@ -20,6 +20,7 @@
 
   programs.zoxide = {
     enable = true;
+    options = [ "--cmd" "cd" ];
   };
 
   programs.bash = {
@@ -36,7 +37,6 @@
       ".." = "cd ..";
       "..." = "cd ../..";
       "...." = "cd ../../..";
-      cd = "z";
       tb = "nc paste.lunobe.xyz 9999";
       "7z" = "7zz";
 
