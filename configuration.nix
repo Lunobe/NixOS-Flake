@@ -60,15 +60,6 @@
     ];
   };
 
-  programs.git = {
-    enable = true;
-    config = {
-      user.name = "lunobe";
-      user.email = "257240031+Lunobe@users.noreply.github.com";
-      init.defaultBranch = "main";
-    };
-  };
-
   programs.ssh.knownHosts = {
     "github.com".publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl";
   };
@@ -99,104 +90,15 @@
     "Z /etc/nixos - lunobe users - -"
   ];
 
-
-  programs.zoxide = {
-    enable = true;
-  };
-
-  programs.bash = {
-    blesh.enable = true;
-    interactiveShellInit = ''
-      # unlike smartd, autoScrub doesn't output anything itself
-      systemctl --failed --quiet --no-pager
-    '';
-    shellAliases = {
-      build = ''sudo nixos-rebuild switch && echo -e "\n\nyou just built the whole fucking system to change one single line?\n"'';
-
-      svim = "sudo -E vim";
-      clear = "command clear; printf '\\e[3J'";
-      ".." = "cd ..";
-      "..." = "cd ../..";
-      "...." = "cd ../../..";
-      c = "clear";
-      cl = "clear";
-      tb = "nc paste.lunobe.xyz 9999";
-      "7z" = "7zz";
-
-      eza = "eza --icons=auto --group-directories-first";
-
-      ls = "eza";
-      l = "eza -1";
-      la = "eza -1a";
-      ll = "eza -l";
-      lla = "eza -la";
-
-      ld = "eza -D";
-      lld = "eza -lD";
-      lf = "eza -f";
-      llf = "eza -lf";
-
-      lsz = "eza -l --sort=size";
-      lsx = "eza -l --sort=extension";
-      ltm = "eza -l --sort=modified";
-      lcr = "eza -l --sort=created";
-
-      lgit = "eza -l --git";
-      lx = "eza -lbhHigUmuS --git";
-
-      lt = "eza --tree --level=3";
-      lta = "eza -a --tree --level=3";
-      llt = "eza -l --tree --level=3";
-      llta = "eza -la --tree --level=3";
-    };
-  };
-
-  programs.starship = {
-    enable = true;
-    presets = ["nerd-font-symbols"];
-    settings = {
-      format = "$all$cmd_duration\n$character";
-      sudo.disabled = false;
-      git_metrics.disabled = false;
-      status.disabled = false;
-      git_status = {
-        modified = "Mod";
-        untracked = "New";
-        staged = "Stg";
-        deleted = "Del";
-        renamed = "Ren";
-        ahead = "Ahd";
-        behind = "Bhd";
-        diverged = "Div";
-        conflicted = "Cnf";
-        stashed = "Sth";
-        typechanged = "Typ";
-      };
-    };
-  };
+  # home-manager doesn't have this option, so we put it here
+  programs.bash.blesh.enable = true;
 
   fonts.packages = with pkgs; [
     nerd-fonts.symbols-only
   ];
 
-  environment.etc."opencode/opencode.json".text = builtins.toJSON {
-    "$schema" = "https://opencode.ai/config.json";
-    websearch.provider = "exa";
-  };
-
   environment.systemPackages = with pkgs; [
-    firefox
     vim
-    vesktop
-    telegram-desktop
-    prismlauncher
-    eza
-    _7zz
-    opencode
-    wl-clipboard
-    antigravity-cli
-    nixd
-    nixfmt
   ];
 
   system.stateVersion = "26.05";
