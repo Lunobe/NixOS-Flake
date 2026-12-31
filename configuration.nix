@@ -97,6 +97,11 @@
     "Z /etc/nixos - lunobe users - -"
   ];
 
+
+  programs.zoxide = {
+    enable = true;
+  };
+
   programs.bash = {
     blesh.enable = true;
     interactiveShellInit = ''
