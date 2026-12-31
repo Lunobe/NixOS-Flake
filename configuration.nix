@@ -6,6 +6,8 @@
   nixpkgs.config.allowUnfree = true;
   nix.settings.experimental-features = ["nix-command" "flakes"];
   nix.settings.auto-optimise-store = true;
+  # expose nixpkgs as <nixpkgs> so nixd can validate packages and options
+  nix.nixPath = [ "nixpkgs=${pkgs.path}" ];
 
   programs.nh.clean = {
     enable = true;
@@ -193,6 +195,8 @@
     opencode
     wl-clipboard
     antigravity-cli
+    nixd
+    nixfmt
   ];
 
   system.stateVersion = "26.05";
