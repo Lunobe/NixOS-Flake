@@ -1,4 +1,8 @@
 {pkgs, ...}: {
+  imports = [
+    ./modules/system/services.nix
+  ];
+
   boot.loader.systemd-boot.enable = true;
   boot.loader.systemd-boot.configurationLimit = 5;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -21,53 +25,8 @@
   time.timeZone = "Asia/Jerusalem";
   i18n.defaultLocale = "en_US.UTF-8";
 
-  services.xserver.xkb = {
-    layout = "us,ru";
-    options = "grp:caps_toggle";
-  };
-
-  services.smartd = {
-    enable = true;
-    notifications.systembus-notify.enable = true;
-  };
-
-  services.btrfs.autoScrub = {
-    enable = true;
-    interval = "weekly";
-    fileSystems = ["/"];
-  };
-
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    pulse.enable = true;
-  };
-
-  services.flatpak = {
-    enable = true;
-    update.onActivation = true;
-    remotes = [
-      {
-        name = "flathub";
-        location = "https://dl.flathub.org/repo/flathub.flatpakrepo";
-      }
-    ];
-    packages = [
-      "org.vinegarhq.Sober"
-    ];
-    overrides.settings."org.vinegarhq.Sober".Context.filesystems = [
-      "xdg-run/discord-ipc-0"
-    ];
-  };
-
   programs.ssh.knownHosts = {
     "github.com".publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl";
-  };
-
-  services.desktopManager.plasma6.enable = true;
-  services.displayManager.sddm = {
-    enable = true;
-    wayland.enable = true;
   };
 
   users.users.lunobe = {
