@@ -1,4 +1,4 @@
-{...}: {
+{pkgs, ...}: {
   xdg.configFile."kate/lspclient/settings.json".text = builtins.toJSON {
     servers.nix.servers.nixd = {
       command = [ "nixd" ];
@@ -8,5 +8,10 @@
       '';
     };
   };
+
+  home.packages = with pkgs; [
+
+  ];
+
   home.stateVersion = "26.05";
 }
