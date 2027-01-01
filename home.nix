@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{pkgs, self, ...}: {
   imports = [
     ./modules/home/shell.nix
   ];
@@ -8,7 +8,7 @@
       command = [ "nixd" ];
       # point nixd to home-manager options so it can validate them
       settings.nixd.options.home-manager.expr = ''
-        (builtins.getFlake "/etc/nixos").nixosConfigurations.nixos.options.home-manager.users.type.getSubOptions []
+        (builtins.getFlake "${self.outPath}").nixosConfigurations.nixos.options.home-manager.users.type.getSubOptions []
       '';
     };
   };

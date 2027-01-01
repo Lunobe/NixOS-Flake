@@ -7,7 +7,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
-  outputs = {nixpkgs, nix-flatpak, home-manager, ...}: {
+  outputs = {nixpkgs, nix-flatpak, home-manager, self, ...}: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       modules = [
         ./hardware-configuration.nix
@@ -18,6 +18,7 @@
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
           home-manager.backupFileExtension = "hm-bak";
+          home-manager.extraSpecialArgs = { inherit self; };
           home-manager.users.lunobe = ./home.nix;
         }
       ];
