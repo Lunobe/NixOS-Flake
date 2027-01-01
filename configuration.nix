@@ -14,6 +14,8 @@
   # home-manager doesn't have this option, so we put it here
   programs.bash.blesh.enable = true;
 
+  programs.steam.enable = true;
+
   services.flatpak = {
     enable = true;
     update.onActivation = true;
