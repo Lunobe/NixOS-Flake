@@ -1,4 +1,6 @@
 {...}: {
+
+  home.sessionVariables._ZO_EXCLUDE_DIRS = "$HOME:/etc/nixos";
   programs.zoxide = {
     enable = true;
     options = [ "--cmd" "cd" ];
